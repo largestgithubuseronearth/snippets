@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets _group="Rust">
+  <snippet _name="GObject" trigger="gobject" _description="Create a new GObject">
+    <tooltip position="1" text="New type"/>
+    <tooltip position="2" text="Parent type"/>
+    <tooltip position="3" text="GType name"/>
+    <tooltip position="4" text="List all ancestor objects (Excluding glib::Object)"/>
+    <tooltip position="5" text="List all inherited interfaces"/>
+    <text languages="rust;"><![CDATA[mod imp {
+    use glib::subclass::prelude::*;
+
+    #[derive(Debug, Default)]
+    pub struct ${1} {}
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for ${$1} {
+        type ParentType = ${2:glib::Object};
+        type Type = super::${$1};
+
+        const NAME: &'static str = "${3:$1}";
+    }
+
+    impl ObjectImpl for ${$1} {}
+    $0 // TODO Add ancestor Impls 
+    impl ${$1} {}
+}
+
+glib::wrapper! {
+    pub struct ${$1}(ObjectSubclass<imp::${$1}>)
+        @extends ${4},
+        @implements ${5};
+}
+
+impl ${$1} {
+    pub fn new() -> Self {
+        glib::Object::new()
+    }
+}]]></text>
+  </snippet>  
+  <snippet _name="GObject with Properties" trigger="gobject_properties" _description="Create a new GObject with properties">
+    <tooltip position="1" text="The name of the new type"/>
+    <tooltip position="2" text="The parent type"/>
+    <tooltip position="3" text="The GType name of this type"/>
+    <tooltip position="4" text="List all ancestor objects (Excluding Object)"/>
+    <tooltip position="5" text="List all interfaces"/>
+    <text languages="rust;"><![CDATA[mod imp {
+    use glib::{Properties, prelude::*, subclass::prelude::*};
+
+    #[derive(Debug, Default, Properties)]
+    #[properties(wrapper_type = super::${$1})]
+    pub struct ${1} {
+        #[property(get, set)]
+        pub(super) $0
+    }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for ${$1} {
+        type ParentType = ${2:glib::Object};
+        type Type = super::${$1};
+
+        const NAME: &'static str = "${3:$1}";
+    }
+
+    #[glib::derived_properties]
+    impl ObjectImpl for ${$1} {}
+    // TODO Add ancestor Impls 
+    impl ${$1} {}
+}
+
+glib::wrapper! {
+    pub struct ${$1}(ObjectSubclass<imp::${$1}>)
+        @extends ${4},
+        @implements ${5};
+}
+
+impl ${$1} {
+    pub fn new() -> Self {
+        glib::Object::new()
+    }
+}]]></text>
+  </snippet>
+
+</snippets>
+

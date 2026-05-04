@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets _group="Rust Macros">
+  <snippet _name="clone! macro" trigger="clone" _description="clone!(...)">
+	<tooltip position="1" text="Reference Type (weak or upgrade)"/>
+	<tooltip position="2" text="Rename Self"/>
+	<tooltip position="3" text="Closure arguments"/>
+	<text languages="rust;"><![CDATA[clone!(
+    #[${1:weak}(rename_to = ${2:this})]
+    self,
+    move |${3}| {
+        $0
+    }
+)]]></text>
+  </snippet>
+  <snippet _name="properties macro" trigger="properties" _description="#[properties(...)]">
+    <tooltip position="1" text="Name of the public Object"/>
+    <text languages="rust;"><![CDATA[#[properties(wrapper_type = ${1})]]]></text>
+  </snippet>
+</snippets>

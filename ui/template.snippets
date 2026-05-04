@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets _group="Gtk UI Templates">
+  <snippet _name="Widget Template" trigger="template" _description="Create a GTK UI template definition">
+    <tooltip position="1" text="GType name"/>
+    <tooltip position="2" text="Parent type"/>
+    <text languages="xml;"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="${1}" parent="${2:GtkWidget}">
+    $0
+  </template>
+</interface>
+]]></text>
+  </snippet>
+</snippets>
+
