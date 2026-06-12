@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<snippets _group="Gtk UI Templates">
-  <snippet _name="Widget Template" trigger="template" _description="Create a GTK UI template definition">
+<snippets _group="UI Templates">
+  <snippet _name="Gtk Widget Template" trigger="gtk_template" _description="Create a GTK UI template definition">
     <tooltip position="1" text="GType name"/>
     <tooltip position="2" text="Parent type"/>
     <text languages="xml;"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
@@ -11,6 +11,10 @@
   </template>
 </interface>
 ]]></text>
+  </snippet>
+  <snippet _name="Property tag" trigger="gprop" _description="GObject property tag">
+    <tooltip position="1" text="Property name"/>
+    <text languages="xml;"><![CDATA[<property name="${1}">$0</property>]]></text>
   </snippet>
 </snippets>
 
